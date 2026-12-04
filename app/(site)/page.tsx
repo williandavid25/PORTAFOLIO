@@ -221,12 +221,12 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {testimonials.length > 0 && (
       <section className="section" id="testimonios">
         <div className="container">
           <SectionTitle main="Clientes" script="lo que dicen" center />
           <div className="tgrid">
-            {testimonials.length ? (
-              testimonials.map((t, i) => {
+            {testimonials.map((t, i) => {
                 const av = mediaUrl(t.avatar_path);
                 return (
                   <figure className="tcard" key={t.id} data-tilt data-crew={i % 2 ? "drag-right" : "drag-left"}>
@@ -240,13 +240,11 @@ export default async function HomePage() {
                     </figcaption>
                   </figure>
                 );
-              })
-            ) : (
-              <div className="empty" data-reveal>Los testimonios de clientes aparecerán aquí pronto.</div>
-            )}
+              })}
           </div>
         </div>
       </section>
+      )}
 
       <section className="section contact" id="contacto">
         <div className="container contact-grid">

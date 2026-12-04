@@ -17,8 +17,8 @@ const LINKS = [
   { href: "/lab", id: "lab", label: "Lab" },
 ];
 
-export default function Nav({ name, role, hasCv = false }: { name: string; role: string; hasCv?: boolean }) {
-  const items = LINKS.filter((l) => l.id !== "hoja-de-vida" || hasCv);
+export default function Nav({ name, role, hasCv = false, hasTestimonials = false }: { name: string; role: string; hasCv?: boolean; hasTestimonials?: boolean }) {
+  const items = LINKS.filter((l) => (l.id !== "hoja-de-vida" || hasCv) && (l.id !== "testimonios" || hasTestimonials));
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLElement>(null);
