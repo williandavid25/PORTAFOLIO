@@ -8,6 +8,7 @@ import ContactForm from "@/components/site/ContactForm";
 import Socials from "@/components/site/Socials";
 import Icon from "@/components/site/Icon";
 import SectionTitle from "@/components/site/SectionTitle";
+import AboutVideo from "@/components/site/AboutVideo";
 import { getProjects, getSite, getTestimonials } from "@/lib/data";
 import { mediaUrl } from "@/lib/supabase/config";
 import { toCard } from "@/lib/cards";
@@ -57,6 +58,7 @@ export default async function HomePage() {
   const featuredCard = featured ? toCard(featured) : null;
   const latest = projects.slice(0, 6).map(toCard);
   const aboutImg = mediaUrl(site.aboutImagePath);
+  const aboutIsVideo = site.aboutMediaType === "video";
   const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
   const titleWords = site.aboutTitle.split(" ");
   const cut = Math.ceil(titleWords.length / 2);
@@ -95,8 +97,10 @@ export default async function HomePage() {
       <section className="section" id="sobre-mi">
         <div className="container about-grid">
           <div className="about-pic" data-crew="drag-left">
-            <div className="about-frame">
-              {aboutImg ? (
+            <div className={`about-frame${aboutImg && aboutIsVideo ? " is-video" : ""}`}>
+              {aboutImg && aboutIsVideo ? (
+                <AboutVideo src={aboutImg} label={site.name} />
+              ) : aboutImg ? (
                 <Image src={aboutImg} alt={site.name} fill quality={90} sizes="(max-width: 900px) 92vw, 45vw" data-parallax />
               ) : (
                 <div className="about-ph"><Icon name="user" size={40} stroke={1.2} /></div>

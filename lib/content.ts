@@ -29,6 +29,8 @@ export const siteSchema = z.object({
   aboutTitle: z.string().trim().max(80),
   bio: z.string().trim().max(1500),
   aboutImagePath: storagePath,
+  /** "video" si en "Sobre mí" va un video (9:16) en vez de una foto. */
+  aboutMediaType: z.enum(["", "image", "video"]),
   skills: z.array(z.object({ name: z.string().trim().min(1).max(40), level: z.number().int().min(0).max(100) })).max(8),
   stats: z.object({
     projects: z.number().int().min(0).max(100000),
@@ -61,6 +63,7 @@ export const DEFAULT_SITE: SiteData = {
   aboutTitle: "Edito, programo y hago crecer marcas",
   bio: "Soy DevWilly, editor de video especializado en contenido para redes sociales, campañas publicitarias y producciones corporativas. Tengo conocimientos de programación web básica (HTML, CSS y JavaScript), trabajo con Visual Studio Code y GitHub, y con eso creo páginas sencillas y herramientas para mis proyectos. Integro la inteligencia artificial en mi edición: subtítulos automáticos, limpieza de audio, recortes inteligentes y recursos visuales generados con IA, para entregar más rápido y con mejor calidad. También edito en CapCut videos para asesores inmobiliarios: recorridos de propiedades, reels de captación y anuncios con precio, ubicación y subtítulos, listos para publicar y vender. Diseño en Canva las piezas para redes: posts, historias, portadas y plantillas de marca. Además tengo experiencia como community manager: planifico el contenido, publico, respondo a la comunidad y analizo los resultados para que cada publicación sume.",
   aboutImagePath: "",
+  aboutMediaType: "",
   skills: [
     { name: "Premiere Pro", level: 95 },
     { name: "CapCut", level: 92 },

@@ -854,3 +854,17 @@ textarea.fi { resize: vertical; min-height: 130px; }
 @keyframes vsound-in { from { opacity: 0; transform: translateY(-6px) scale(0.92); } to { opacity: 1; transform: none; } }
 .vcard video { transition: transform 1s var(--ease-out), opacity 0.35s ease; }
 @media (prefers-reduced-motion: reduce) { .vcard-sound.on i { animation: none; transform: scaleY(0.7); } }
+/* ---------- “Sobre mí” con video 9:16 ---------- */
+.about-frame.is-video { aspect-ratio: 9 / 16; max-width: 460px; margin-inline: auto; }
+.about-frame.is-video::after { background: linear-gradient(to top, rgba(255, 106, 19, 0.12), transparent 35%); }
+.about-video, .about-video video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.about-video video { object-fit: cover; }
+.about-sound { position: absolute; z-index: 3; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; cursor: pointer; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background 0.3s, color 0.3s, transform 0.3s; }
+.about-sound:hover { background: #fff; color: #0a0503; transform: scale(1.06); }
+.about-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.about-sound .eq { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.about-sound .eq i { width: 3px; height: 14px; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: vsound-eq 0.9s ease-in-out infinite; }
+.about-sound .eq i:nth-child(2) { animation-delay: -0.3s; }
+.about-sound .eq i:nth-child(3) { animation-delay: -0.6s; }
+.about-sound .eq i:nth-child(4) { animation-delay: -0.15s; }
+.about-pic:has(.is-video)::before { right: 6%; }

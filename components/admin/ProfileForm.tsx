@@ -30,7 +30,7 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
 
   async function uploadMedia(kind: "hero" | "about", f: File | undefined) {
     if (!f) return;
-    const problem = checkFile(f, kind === "hero" ? "media" : "image");
+    const problem = checkFile(f, "media");
     if (problem) return setMsg({ ok: false, text: problem });
     try {
       setBusy(true);
@@ -42,11 +42,11 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
       setProgress(null);
       const next: SiteData = kind === "hero"
         ? { ...d, heroMediaPath: path, heroMediaType: isVideo ? "video" : "image" }
-        : { ...d, aboutImagePath: path };
+        : { ...d, aboutImagePath: path, aboutMediaType: isVideo ? "video" : "image" };
       setD(next);
       const url = URL.createObjectURL(blob);
       if (kind === "hero") setHeroPrev(url); else setAboutPrev(url);
-      await persist(next, kind === "hero" ? "Foto de portada actualizada." : "Foto de “Sobre mí” actualizada.");
+      await persist(next, kind === "hero" ? "Foto de portada actualizada." : (isVideo ? "Video" : "Foto") + " de “Sobre mí” actualizado.");
     } catch (e) {
       setProgress(null);
       setBusy(false);
@@ -55,6 +55,7 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
   }
 
   const isHeroVideo = d.heroMediaType === "video";
+  const isAboutVideo = d.aboutMediaType === "video";
   return (
     <>
       <div className="adm-head">
@@ -102,13 +103,17 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
         <h2>Sobre mí</h2>
         <div className="grid2">
           <div className="f">
-            <span className="lbl">Foto</span>
+            <span className="lbl">Foto o video</span>
             <div className="drop">
-              <input type="file" accept="image/*" onChange={(e) => uploadMedia("about", e.target.files?.[0])} aria-label="Foto sobre mí" />
-              <small>JPG, PNG o WEBP</small>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {aboutPrev && <img className="prev" src={aboutPrev} alt="" />}
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/gif,video/mp4,video/webm,video/quicktime" onChange={(e) => uploadMedia("about", e.target.files?.[0])} aria-label="Foto o video sobre mí" />
+              <p><b>Foto</b> (JPG, PNG, WEBP) o <b>video vertical 9:16</b> (MP4, hasta 50 MB)</p>
+              <small>El video se reproduce solo y suena al pasar el mouse</small>
+              {aboutPrev && (isAboutVideo
+                ? <video className="prev" src={aboutPrev} autoPlay muted loop playsInline />
+                // eslint-disable-next-line @next/next/no-img-element
+                : <img className="prev" src={aboutPrev} alt="" />)}
             </div>
+            {d.aboutImagePath && <button className="btn btn-sm btn-d" style={{ marginTop: 10 }} onClick={() => { const n = { ...d, aboutImagePath: "", aboutMediaType: "" as const }; setD(n); setAboutPrev(null); persist(n, "Quitado de “Sobre mí”."); }}>Quitar</button>}
           </div>
           <div>
             <div className="f"><label htmlFor="s-at">Título</label><input id="s-at" className="in" value={d.aboutTitle} onChange={(e) => set("aboutTitle", e.target.value)} maxLength={80} /></div>
