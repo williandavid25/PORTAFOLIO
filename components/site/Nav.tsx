@@ -17,7 +17,8 @@ const LINKS = [
   { href: "/lab", id: "lab", label: "Lab" },
 ];
 
-export default function Nav({ name, role }: { name: string; role: string }) {
+export default function Nav({ name, role, hasCv = false }: { name: string; role: string; hasCv?: boolean }) {
+  const items = LINKS.filter((l) => l.id !== "hoja-de-vida" || hasCv);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLElement>(null);
@@ -66,13 +67,13 @@ export default function Nav({ name, role }: { name: string; role: string }) {
           </Link>
           <nav className="pill" ref={pillRef} aria-label="Principal">
             <span className="pill-ind" />
-            {LINKS.map((l) => <Link key={l.id} href={l.href} data-id={l.id}>{l.label}</Link>)}
+            {items.map((l) => <Link key={l.id} href={l.href} data-id={l.id}>{l.label}</Link>)}
           </nav>
           <button className="burger" aria-label="Abrir menú" onClick={() => document.body.classList.toggle("menu-open")}><span /><span /></button>
         </div>
       </header>
       <div className="mnav">
-        {LINKS.map((l, i) => <Link key={l.id} href={l.href} onClick={close}><small>0{i + 1}</small>{l.label}</Link>)}
+        {items.map((l, i) => <Link key={l.id} href={l.href} onClick={close}><small>0{i + 1}</small>{l.label}</Link>)}
       </div>
     </>
   );

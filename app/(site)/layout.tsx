@@ -8,7 +8,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const site = await getSite();
   return (
     <MotionRoot>
-      <Nav name={site.name} role={site.role} />
+      <Nav name={site.name} role={site.role} hasCv={!!(site.cvPath || site.cvUrl)} />
       <main>{children}</main>
       <Footer site={site} />
       <WhatsAppFloat number={site.whatsapp} />
