@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Loader from "@/components/site/Loader";
 import Hero from "@/components/site/Hero";
-import Showreel from "@/components/site/Showreel";
 import PortfolioGrid from "@/components/site/PortfolioGrid";
 import ContactForm from "@/components/site/ContactForm";
 import Socials from "@/components/site/Socials";
@@ -55,7 +54,6 @@ const MARQUEE = ["Edición de video", "Edición con IA", "Videos inmobiliarios",
 export default async function HomePage() {
   const [site, projects, testimonials] = await Promise.all([getSite(), getProjects(), getTestimonials()]);
   const featured = projects.find((p) => p.featured) ?? projects[0] ?? null;
-  const featuredCard = featured ? toCard(featured) : null;
   const latest = projects.slice(0, 6).map(toCard);
   const aboutImg = mediaUrl(site.aboutImagePath);
   const aboutIsVideo = site.aboutMediaType === "video";
@@ -66,7 +64,7 @@ export default async function HomePage() {
   return (
     <>
       <Loader />
-      <Hero site={site} mediaUrl={mediaUrl(site.heroMediaPath)} reelHref={featured ? `/portafolio/${featured.slug}` : "/#showreel"} />
+      <Hero site={site} mediaUrl={mediaUrl(site.heroMediaPath)} reelHref={featured ? `/portafolio/${featured.slug}` : "/portafolio"} />
 
       <div className="marq" aria-hidden="true">
         <div className="marq-track" data-marquee>
@@ -174,7 +172,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Showreel project={featuredCard?.project ?? null} videoUrl={featuredCard?.videoUrl ?? null} thumbUrl={featuredCard?.thumbUrl ?? null} />
 
       <section className="section" id="portafolio">
         <div className="container">
