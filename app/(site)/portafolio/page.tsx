@@ -16,7 +16,7 @@ export default async function PortfolioPage() {
     <section className="section" style={{ paddingTop: 150 }}>
       <div className="container">
         <div className="sec-head">
-          <SectionTitle as="h1" main="Portafolio" script="todos mis trabajos" sub="Pasa el mouse (o desliza en el celular) para ver la vista previa de cada video. Toca para verlo completo con sonido." />
+          <SectionTitle as="h1" main="Portafolio" script="todos mis trabajos" sub="Pasa el mouse (o desliza en el celular) y cada video empieza a reproducirse con sonido. Haz clic para verlo completo." />
         </div>
         <PortfolioGrid items={projects.map(toCard)} />
       </div>

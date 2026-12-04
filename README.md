@@ -21,4 +21,13 @@ Sitio y aplicación instalable (PWA) de portafolio para un editor de video, prog
 4. Copia `.env.example` a `.env.local` y completa las variables (las mismas van en Vercel).
 5. `npm install` y `npm run dev` → http://localhost:3000
 
+## Subir varios videos de una vez
+Edita `scripts/videos.json` (carpeta, título, categoría, segundo de la miniatura y cuál es el principal) y ejecuta:
+
+```
+node --env-file=.env.local scripts/subir-videos.mjs
+```
+
+Sube cada video en su calidad original (no recomprime, solo lo optimiza para que empiece al instante en la web), con miniatura a resolución completa. Se puede repetir: actualiza los mismos proyectos. Necesita `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`.
+
 Sin Supabase configurado el sitio igual funciona con el contenido por defecto; el panel muestra un aviso.

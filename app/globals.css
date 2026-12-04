@@ -839,3 +839,18 @@ textarea.fi { resize: vertical; min-height: 130px; }
 @media (max-width: 640px) { .socials .si.app { width: 44px; height: 44px; } }
 .fbot .fmail { color: var(--g1); text-decoration: underline; text-decoration-color: rgba(255, 106, 19, 0.5); text-underline-offset: 3px; word-break: break-all; }
 .fbot .fmail:hover { color: var(--acc2); }
+
+/* ---------- Vista previa con sonido en las tarjetas ---------- */
+.vcard-sound { position: absolute; z-index: 4; top: 72px; right: 14px; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: #fff; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: vsound-in 0.45s var(--ease-out) both; }
+.vcard-sound.off { cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.vcard-sound.off:hover, .vcard-sound.off:focus-visible { background: #fff; color: #0a0503; border-color: #fff; outline: none; }
+.vcard-sound svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vcard-sound.on { width: 34px; padding: 0; justify-content: center; gap: 2px; }
+.vcard-sound.on i { width: 3px; height: 12px; border-radius: 2px; background: #fff; transform-origin: bottom; animation: vsound-eq 0.9s ease-in-out infinite; }
+.vcard-sound.on i:nth-child(2) { animation-delay: -0.3s; }
+.vcard-sound.on i:nth-child(3) { animation-delay: -0.6s; }
+.vcard-sound.on i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes vsound-eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes vsound-in { from { opacity: 0; transform: translateY(-6px) scale(0.92); } to { opacity: 1; transform: none; } }
+.vcard video { transition: transform 1s var(--ease-out), opacity 0.35s ease; }
+@media (prefers-reduced-motion: reduce) { .vcard-sound.on i { animation: none; transform: scaleY(0.7); } }

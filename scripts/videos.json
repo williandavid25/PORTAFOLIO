@@ -1,0 +1,51 @@
+{
+  "folder": "C:/Users/LENOVO/OneDrive - Universidad Politécnica Estatal del Carchi/Documentos/videos edicion",
+  "videos": [
+    {
+      "file": "devwiill.mp4",
+      "slug": "antes-y-despues-edicion-con-ia",
+      "title": "Antes y después: edición con IA",
+      "category": "social",
+      "client": "DevWill Studio",
+      "description": "Del video original al resultado final: tipografía dinámica, fondo de marca, recursos visuales y ritmo de corte para redes, con ayuda de la inteligencia artificial.",
+      "thumbAt": 11,
+      "featured": true
+    },
+    {
+      "file": "pruba lista.mp4",
+      "slug": "portal-la-frisia-edicion-con-ia",
+      "title": "Portal La Frisia: edición con IA",
+      "category": "commercial",
+      "client": "Portal La Frisia",
+      "description": "Video de marca con texto animado detrás de la persona, mensajes en pantalla y cierre con el logotipo de Portal La Frisia.",
+      "thumbAt": 8
+    },
+    {
+      "file": "CORREGIDO X4 (1).mp4",
+      "slug": "lanzamiento-de-terrenos",
+      "title": "Lanzamiento de terrenos",
+      "category": "realestate",
+      "client": "",
+      "description": "Reel de captación para venta de terrenos: cifras animadas, calendario de entrega, toma aérea y simulación del proyecto terminado de día y de noche.",
+      "thumbAt": 1
+    },
+    {
+      "file": "IMG_2140.MP4",
+      "slug": "recorrido-casa-132-m2",
+      "title": "Recorrido de casa: 132 m²",
+      "category": "realestate",
+      "client": "",
+      "description": "Recorrido de una casa en construcción con medidas y número de ambientes en pantalla, y vista de cómo quedará terminada.",
+      "thumbAt": 3
+    },
+    {
+      "file": "IMG_2141.MP4",
+      "slug": "casas-de-3-dormitorios",
+      "title": "Casas de 3 dormitorios",
+      "category": "realestate",
+      "client": "",
+      "description": "Reel inmobiliario con ubicación cerca del parque, números grandes en 3D, ambientes amoblados y áreas verdes.",
+      "thumbAt": 16
+    }
+  ]
+}
