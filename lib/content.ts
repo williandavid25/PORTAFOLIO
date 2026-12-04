@@ -42,6 +42,8 @@ export const siteSchema = z.object({
   whatsapp: z.string().trim().regex(/^\d{0,15}$/, "Solo números con código de país"),
   location: z.string().trim().max(80),
   cvUrl: url,
+  /** Hoja de vida en PDF subida desde el panel (tiene prioridad sobre cvUrl). */
+  cvPath: storagePath,
   socials: z.object({ linkedin: url, github: url, facebook: url, instagram: url, tiktok: url, youtube: url }),
   /** Herramientas que usa, en grupos (Edición, Programación, Community). */
   tools: z.array(z.object({
@@ -65,7 +67,6 @@ export const DEFAULT_SITE: SiteData = {
   aboutImagePath: "",
   aboutMediaType: "",
   skills: [
-    { name: "Premiere Pro", level: 95 },
     { name: "CapCut", level: 92 },
     { name: "Canva", level: 90 },
     { name: "Edición con IA", level: 88 },
@@ -78,9 +79,10 @@ export const DEFAULT_SITE: SiteData = {
   whatsapp: "593980862064",
   location: "Ecuador",
   cvUrl: "",
+  cvPath: "",
   socials: { linkedin: "https://www.linkedin.com/in/willian-ushi%C3%B1a", github: "https://github.com/williandavid25", facebook: "https://www.facebook.com/david.ushina.946", instagram: "https://www.instagram.com/devwill_studio", tiktok: "https://www.tiktok.com/@devwill_studio", youtube: "" },
   tools: [
-    { group: "Edición de video", items: ["Premiere Pro", "CapCut", "After Effects", "DaVinci Resolve", "Herramientas de IA"] },
+    { group: "Edición de video", items: ["CapCut", "After Effects", "DaVinci Resolve", "Herramientas de IA"] },
     { group: "Programación", items: ["Visual Studio Code", "Git", "GitHub", "HTML", "CSS", "JavaScript"] },
     { group: "Community Manager", items: ["Canva", "Instagram", "TikTok", "Facebook", "YouTube"] },
   ],

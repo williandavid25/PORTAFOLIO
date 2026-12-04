@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/#sobre-mi", id: "sobre-mi", label: "Sobre mí" },
   { href: "/#servicios", id: "servicios", label: "Servicios" },
   { href: "/portafolio", id: "portafolio", label: "Portafolio" },
+  { href: "/#hoja-de-vida", id: "hoja-de-vida", label: "Hoja de vida" },
   { href: "/#testimonios", id: "testimonios", label: "Testimonios" },
   { href: "/#contacto", id: "contacto", label: "Contacto" },
   { href: "/lab", id: "lab", label: "Lab" },

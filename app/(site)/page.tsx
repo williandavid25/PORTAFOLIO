@@ -8,6 +8,7 @@ import Socials from "@/components/site/Socials";
 import Icon from "@/components/site/Icon";
 import SectionTitle from "@/components/site/SectionTitle";
 import AboutVideo from "@/components/site/AboutVideo";
+import { whatsappLink, WhatsAppGlyph } from "@/components/site/WhatsAppFloat";
 import { getProjects, getSite, getTestimonials } from "@/lib/data";
 import { mediaUrl } from "@/lib/supabase/config";
 import { toCard } from "@/lib/cards";
@@ -57,6 +58,9 @@ export default async function HomePage() {
   const latest = projects.slice(0, 6).map(toCard);
   const aboutImg = mediaUrl(site.aboutImagePath);
   const aboutIsVideo = site.aboutMediaType === "video";
+  const cvFile = mediaUrl(site.cvPath);
+  const cvHref = cvFile ?? (site.cvUrl || null);
+  const cvDownload = cvFile ? `${cvFile}?download=${encodeURIComponent(`Hoja-de-vida-${site.name}.pdf`)}` : cvHref;
   const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
   const titleWords = site.aboutTitle.split(" ");
   const cut = Math.ceil(titleWords.length / 2);
@@ -120,7 +124,42 @@ export default async function HomePage() {
             </div>
             <div className="row-btns" data-reveal>
               <Link href="/#contacto" className="btn btn-p" data-magnetic>Trabajemos juntos</Link>
-              {site.cvUrl && <a href={site.cvUrl} className="btn btn-o" target="_blank" rel="noopener noreferrer" data-magnetic>Descargar CV</a>}
+              {cvHref && <Link href="/#hoja-de-vida" className="btn btn-o" data-magnetic>Ver hoja de vida</Link>}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section cv-sec" id="hoja-de-vida">
+        <div className="container">
+          <SectionTitle main="Hoja de vida" script="mi trayectoria" center sub="Conoce mi experiencia, formación y herramientas. Descárgala en PDF o escríbeme directo para contratar mis servicios." />
+          <div className="cv-grid" data-reveal>
+            <div className="cv-card">
+              <span className="cv-ic"><Icon name="doc" size={30} stroke={1.4} /></span>
+              <div className="cv-txt">
+                <small>Documento PDF</small>
+                <h3>Hoja de vida · {site.name}</h3>
+                <p>{cvHref ? "Edición de video, programación web y community manager: todo mi perfil profesional en un solo documento." : "Muy pronto podrás descargarla aquí. Mientras tanto, pídemela por WhatsApp y te la envío al instante."}</p>
+              </div>
+              <div className="cv-btns">
+                {cvHref ? (
+                  <>
+                    <a href={cvDownload ?? cvHref} className="btn btn-p" download data-magnetic><Icon name="down" />Descargar PDF</a>
+                    <a href={cvHref} className="btn btn-o" target="_blank" rel="noopener noreferrer" data-magnetic><Icon name="eye" />Ver en línea</a>
+                  </>
+                ) : wa ? (
+                  <a href={whatsappLink(site.whatsapp, "Hola DevWilly, ¿me puedes enviar tu hoja de vida?")} className="btn btn-o" target="_blank" rel="noopener noreferrer" data-magnetic>Pedir mi hoja de vida</a>
+                ) : null}
+              </div>
+            </div>
+            <div className="cv-card cv-hire">
+              <small>¿Trabajamos juntos?</small>
+              <h3>Contrata mis <em>servicios</em></h3>
+              <p>Edición de reels, videos para inmobiliarias, contenido con IA, páginas web y manejo de redes. Cuéntame tu proyecto y te respondo hoy mismo.</p>
+              <div className="cv-btns">
+                {wa && <a href={whatsappLink(site.whatsapp)} className="btn btn-wa" target="_blank" rel="noopener noreferrer" data-magnetic><WhatsAppGlyph size={18} />Contratar por WhatsApp</a>}
+                <Link href="/#contacto" className="btn btn-o" data-magnetic><Icon name="mail" />Escribirme</Link>
+              </div>
             </div>
           </div>
         </div>

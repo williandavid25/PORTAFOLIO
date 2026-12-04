@@ -58,7 +58,8 @@ export async function saveSiteAction(input: SiteData): Promise<ActionResult> {
 
   // Borra archivos que se reemplazaron.
   const old = (prev?.data ?? {}) as Partial<SiteData>;
-  const stale = [old.heroMediaPath, old.aboutImagePath].filter((p): p is string => !!p && p !== parsed.data.heroMediaPath && p !== parsed.data.aboutImagePath);
+  const keep = new Set([parsed.data.heroMediaPath, parsed.data.aboutImagePath, parsed.data.cvPath]);
+  const stale = [old.heroMediaPath, old.aboutImagePath, old.cvPath].filter((p): p is string => !!p && !keep.has(p));
   if (stale.length) await supabase.storage.from(MEDIA_BUCKET).remove(stale);
   refreshSite();
   return { ok: true };

@@ -870,3 +870,33 @@ textarea.fi { resize: vertical; min-height: 130px; }
 .about-sound .eq i:nth-child(4) { animation-delay: -0.15s; }
 .about-pic:has(.is-video)::before { right: -18px; bottom: -18px; width: 70%; height: 45%; border-radius: 24px; }
 @media (max-width: 560px) { .about-pic:has(.is-video) { max-width: 320px; } .about-frame.is-video { border-radius: 20px; } }
+/* “Sobre mí” con video: arriba, al nivel del título, y acompaña la lectura (sticky). */
+.about-grid:has(.is-video) { align-items: start; }
+.about-pic:has(.is-video) { position: sticky; top: 110px; margin-top: 12px; }
+@media (max-width: 900px) { .about-pic:has(.is-video) { position: relative; top: auto; margin-top: 0; } }
+/* ---------- Hoja de vida ---------- */
+.cv-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(16px, 2vw, 24px); margin-top: clamp(36px, 5vw, 56px); }
+.cv-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: clamp(26px, 3vw, 38px); border-radius: var(--rl); background: var(--bg3); border: 1px solid rgba(255, 255, 255, 0.07); transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s; }
+.cv-card:hover { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7); }
+.cv-card small { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--acc2); }
+.cv-card h3 { font-family: var(--fd); font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; margin-top: 6px; }
+.cv-card h3 em { font-style: italic; color: var(--acc2); }
+.cv-card p { color: var(--g2); font-size: 15px; line-height: 1.75; }
+.cv-ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, rgba(255, 106, 19, 0.35), rgba(255, 106, 19, 0.08)); border: 1px solid var(--acc-a35); }
+.cv-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.cv-btns .btn svg { margin-right: 2px; }
+.cv-hire { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 106, 19, 0.16), transparent 60%), var(--bg3); }
+.btn-wa { background: linear-gradient(160deg, #3ee07a, #25d366 50%, #12a150); color: #04210f; border: 0; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(37, 211, 102, 0.55); }
+.btn-wa:hover { filter: brightness(1.06); box-shadow: 0 16px 36px -10px rgba(37, 211, 102, 0.75); }
+@media (max-width: 900px) { .cv-grid { grid-template-columns: 1fr; } }
+
+/* ---------- WhatsApp flotante (esquina inferior derecha, siempre visible) ---------- */
+.wa-float { position: fixed; right: clamp(16px, 2.4vw, 28px); bottom: calc(clamp(16px, 2.4vw, 28px) + var(--safe-b, 0px)); z-index: 1001; display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.wa-float-btn { position: relative; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #5af08f 0%, #25d366 48%, #128c4b 100%); box-shadow: 0 14px 34px -8px rgba(37, 211, 102, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
+.wa-float-btn::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(37, 211, 102, 0.7); animation: wa-ring 2.4s ease-out infinite; }
+.wa-float:hover .wa-float-btn { transform: scale(1.08) rotate(-6deg); box-shadow: 0 18px 40px -8px rgba(37, 211, 102, 0.85); }
+.wa-float-tip { padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; background: rgba(12, 8, 6, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease-out); }
+.wa-float:hover .wa-float-tip, .wa-float:focus-visible .wa-float-tip { opacity: 1; transform: none; }
+@keyframes wa-ring { 0% { transform: scale(1); opacity: 0.8; } 80%, 100% { transform: scale(1.55); opacity: 0; } }
+@media (max-width: 560px) { .wa-float-btn { width: 54px; height: 54px; } .wa-float-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-float-btn::before { animation: none; opacity: 0; } }

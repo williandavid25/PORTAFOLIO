@@ -6,13 +6,14 @@ import type { SiteData } from "@/lib/content";
 import { saveSiteAction } from "@/app/admin/actions";
 import { checkFile, fileName, uploadFile } from "./upload";
 
-type Props = { initial: SiteData; heroSrc: string | null; aboutSrc: string | null };
+type Props = { initial: SiteData; heroSrc: string | null; aboutSrc: string | null; cvSrc?: string | null };
 
-export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
+export default function ProfileForm({ initial, heroSrc, aboutSrc, cvSrc = null }: Props) {
   const router = useRouter();
   const [d, setD] = useState<SiteData>(initial);
   const [heroPrev, setHeroPrev] = useState(heroSrc);
   const [aboutPrev, setAboutPrev] = useState(aboutSrc);
+  const [cvPrev, setCvPrev] = useState(cvSrc);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -47,6 +48,26 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
       const url = URL.createObjectURL(blob);
       if (kind === "hero") setHeroPrev(url); else setAboutPrev(url);
       await persist(next, kind === "hero" ? "Foto de portada actualizada." : (isVideo ? "Video" : "Foto") + " de “Sobre mí” actualizado.");
+    } catch (e) {
+      setProgress(null);
+      setBusy(false);
+      setMsg({ ok: false, text: e instanceof Error ? e.message : "No se pudo subir." });
+    }
+  }
+
+  async function uploadCv(f: File | undefined) {
+    if (!f) return;
+    const problem = checkFile(f, "pdf");
+    if (problem) return setMsg({ ok: false, text: problem });
+    try {
+      setBusy(true);
+      const path = `site/${crypto.randomUUID()}/${fileName("hoja-de-vida", "application/pdf")}`;
+      await uploadFile(path, f, setProgress);
+      setProgress(null);
+      const next: SiteData = { ...d, cvPath: path };
+      setD(next);
+      setCvPrev(URL.createObjectURL(f));
+      await persist(next, "Hoja de vida publicada. Ya se puede descargar en el sitio.");
     } catch (e) {
       setProgress(null);
       setBusy(false);
@@ -167,7 +188,31 @@ export default function ProfileForm({ initial, heroSrc, aboutSrc }: Props) {
             <div className="f" key={k}><label htmlFor={`so-${k}`} style={{ textTransform: "capitalize" }}>{k}</label><input id={`so-${k}`} className="in" type="url" value={d.socials[k]} onChange={(e) => set("socials", { ...d.socials, [k]: e.target.value })} placeholder="https://…" /></div>
           ))}
         </div>
-        <div className="f"><label htmlFor="c-cv">Link del CV (opcional)</label><input id="c-cv" className="in" type="url" value={d.cvUrl} onChange={(e) => set("cvUrl", e.target.value)} placeholder="https://drive.google.com/…" /></div>
+        <button className="btn btn-p" onClick={() => persist(d)} disabled={busy}>{busy ? "Guardando…" : "Guardar cambios"}</button>
+      </div>
+
+      <div className="panel">
+        <h2>Hoja de vida (PDF)</h2>
+        <div className="grid2">
+          <div className="f">
+            <span className="lbl">Documento</span>
+            <div className="drop">
+              <input type="file" accept="application/pdf" onChange={(e) => uploadCv(e.target.files?.[0])} aria-label="Subir hoja de vida en PDF" />
+              <p><b>Sube tu hoja de vida en PDF</b></p>
+              <small>Las personas la podrán ver y descargar desde la sección “Hoja de vida”. Al subir otra, reemplaza a la anterior.</small>
+            </div>
+          </div>
+          <div className="f">
+            <span className="lbl">Publicada</span>
+            {cvPrev ? (
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                <a className="btn btn-sm btn-o" href={cvPrev} target="_blank" rel="noopener noreferrer">Ver PDF</a>
+                <button className="btn btn-sm btn-d" onClick={() => { const n = { ...d, cvPath: "" }; setD(n); setCvPrev(null); persist(n, "Hoja de vida quitada."); }}>Quitar</button>
+              </div>
+            ) : <p className="hint">Todavía no has subido tu hoja de vida.</p>}
+          </div>
+        </div>
+        <div className="f"><label htmlFor="c-cv">O un link externo al CV (opcional, si no subes PDF)</label><input id="c-cv" className="in" type="url" value={d.cvUrl} onChange={(e) => set("cvUrl", e.target.value)} placeholder="https://drive.google.com/…" /></div>
         <button className="btn btn-p" onClick={() => persist(d)} disabled={busy}>{busy ? "Guardando…" : "Guardar cambios"}</button>
       </div>
     </>

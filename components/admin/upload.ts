@@ -6,15 +6,16 @@ import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from "@/lib/supabase/pu
 export const MAX_BYTES = 50 * 1024 * 1024; // límite por archivo del plan gratuito de Supabase
 const IMAGE = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const VIDEO = ["video/mp4", "video/webm", "video/quicktime"];
+const PDF = ["application/pdf"];
 
-export function checkFile(file: File, kind: "image" | "video" | "media"): string | null {
-  const ok = kind === "image" ? IMAGE : kind === "video" ? VIDEO : [...IMAGE, ...VIDEO];
-  if (!ok.includes(file.type)) return kind === "image" ? "Usa una imagen JPG, PNG, WEBP o GIF." : kind === "video" ? "Usa un video MP4, WEBM o MOV." : "Formato no permitido.";
+export function checkFile(file: File, kind: "image" | "video" | "media" | "pdf"): string | null {
+  const ok = kind === "pdf" ? PDF : kind === "image" ? IMAGE : kind === "video" ? VIDEO : [...IMAGE, ...VIDEO];
+  if (!ok.includes(file.type)) return kind === "pdf" ? "Sube tu hoja de vida en PDF." : kind === "image" ? "Usa una imagen JPG, PNG, WEBP o GIF." : kind === "video" ? "Usa un video MP4, WEBM o MOV." : "Formato no permitido.";
   if (file.size > MAX_BYTES) return `El archivo pesa ${(file.size / 1048576).toFixed(1)} MB. El máximo es 50 MB (exporta en 1080p, H.264).`;
   return null;
 }
 
-const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "application/pdf": "pdf" };
 export const fileName = (base: string, type: string) => `${base}-${Date.now().toString(36)}.${EXT[type] ?? "bin"}`;
 
 /** Sube directo a Supabase Storage con barra de progreso. RLS exige que seas el admin. */
