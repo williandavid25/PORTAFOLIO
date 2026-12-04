@@ -105,7 +105,21 @@ export function setMuted(m: boolean) {
 }
 export function onMuteChange(f: (m: boolean) => void) { listeners.add(f); return () => { listeners.delete(f); }; }
 
-const ready = () => !!S && S.ac.state === "running" && !muted && !document.hidden;
+/** true si la persona ya tocó/hizo clic en la página (desde ahí el navegador deja reanudar el audio). */
+const activated = () => (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? false;
+
+/**
+ * Listo para sonar. Si el navegador pausó el audio (cambio de pestaña, de parlantes,
+ * un video con sonido, ahorro de energía…) se reanuda solo, sin esperar otro clic.
+ */
+const ready = () => {
+  if (!S || muted || document.hidden) return false;
+  if (S.ac.state !== "running") {
+    if (activated()) S.ac.resume().catch(() => {});
+    return false;
+  }
+  return true;
+};
 
 // ---------------------------------------------------------------- mezclador
 /** Sonido principal en curso: hasta cuándo ocupa el espacio y qué tan importante es. */
