@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdminAction } from "@/lib/auth";
+import { ADMIN_EMAIL } from "@/lib/admin-email";
 import { createSessionClient } from "@/lib/supabase/server";
 import { getSupabaseConfig, MEDIA_BUCKET } from "@/lib/supabase/config";
 import { CATEGORY_KEYS, siteSchema, type SiteData } from "@/lib/content";
@@ -21,7 +22,7 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
   if (!getSupabaseConfig()) return fail("El panel aún no está conectado a la base de datos.");
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
-  const allowed = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  const allowed = ADMIN_EMAIL;
   const generic = "Correo o contraseña incorrectos.";
   if (!email || !password || password.length > 200) return fail(generic);
 

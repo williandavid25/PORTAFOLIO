@@ -2,13 +2,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/auth";
 import { getSupabaseConfig } from "@/lib/supabase/config";
+import { ADMIN_EMAIL } from "@/lib/admin-email";
 import LoginForm from "@/components/admin/LoginForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/admin");
-  const configured = !!getSupabaseConfig() && !!process.env.ADMIN_EMAIL;
+  const configured = !!getSupabaseConfig() && !!ADMIN_EMAIL;
   return (
     <div className="login">
       <div className="hglow" />

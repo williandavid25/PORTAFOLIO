@@ -2,10 +2,11 @@ import "server-only";
 import { redirect } from "next/navigation";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { createSessionClient } from "./supabase/server";
+import { ADMIN_EMAIL } from "./admin-email";
 
 /** Correo autorizado. Doble candado: variable de entorno + tabla pf_admins (RLS). */
 function allowedEmail() {
-  return (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  return ADMIN_EMAIL;
 }
 
 export type AdminSession = { user: User; supabase: SupabaseClient };

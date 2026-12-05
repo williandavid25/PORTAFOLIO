@@ -3,6 +3,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { headers } from "next/headers";
 import { createServiceClient } from "@/lib/supabase/server";
+import { ADMIN_EMAIL } from "@/lib/admin-email";
 
 export type SetupResult = { ok: true } | { ok: false; error: string };
 
@@ -36,7 +37,7 @@ export async function setupAccessAction(_: SetupResult | null, form: FormData): 
     return { ok: false, error };
   };
 
-  const admin = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  const admin = ADMIN_EMAIL;
   const code = process.env.ADMIN_SETUP_CODE ?? "";
   const db = createServiceClient();
   if (!admin || code.length < 16 || !db) return { ok: false, error: "El acceso todavía no está configurado en el servidor." };
