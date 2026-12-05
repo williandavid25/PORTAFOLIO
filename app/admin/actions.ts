@@ -112,7 +112,9 @@ export async function saveProjectAction(input: ProjectInput): Promise<ActionResu
 
   let prev: { video_path: string | null; thumb_path: string | null } | null = null;
   if (p.isNew) {
-    const { error } = await supabase.from("pf_projects").insert({ id: p.id, ...row });
+    // Los nuevos van al final: llenan el último carrusel de 5 y, si está lleno, abren uno nuevo abajo.
+    const { data: last } = await supabase.from("pf_projects").select("sort_order").order("sort_order", { ascending: false }).limit(1).maybeSingle();
+    const { error } = await supabase.from("pf_projects").insert({ id: p.id, ...row, sort_order: (last?.sort_order ?? -1) + 1 });
     if (error) return fail("No se pudo guardar el proyecto.");
   } else {
     const { data } = await supabase.from("pf_projects").select("video_path,thumb_path").eq("id", p.id).maybeSingle();

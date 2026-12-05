@@ -29,6 +29,7 @@ export default function PortfolioCarousel({ items }: { items: CardData[] }) {
   const tween = useRef<gsap.core.Tween | null>(null);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
+  const [nearView, setNear] = useState(false);
   const [sound, setSound] = useState(false);
   const [paused, setPaused] = useState(false); // la persona está encima o arrastrando
   const dragged = useRef(false);
@@ -85,13 +86,31 @@ export default function PortfolioCarousel({ items }: { items: CardData[] }) {
     return () => { ro.disconnect(); tween.current?.kill(); };
   }, [render]);
 
-  // Solo reproduce cuando el carrusel está en pantalla.
+  // Solo reproduce cuando está en pantalla, y de varios carruseles visibles solo el último que entró.
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    const me = Symbol();
+    let vis = false;
+    const claim = () => window.dispatchEvent(new CustomEvent("pcar:own", { detail: me }));
+    const onOwn = (e: Event) => setInView((e as CustomEvent).detail === me && vis);
+    const onFree = () => { if (vis) claim(); };
+    window.addEventListener("pcar:own", onOwn);
+    window.addEventListener("pcar:free", onFree);
+    const io = new IntersectionObserver(([e]) => {
+      vis = e.isIntersecting;
+      if (vis) claim();
+      else { setInView(false); window.dispatchEvent(new Event("pcar:free")); }
+    }, { threshold: 0.35 });
     io.observe(el);
-    return () => io.disconnect();
+    // Precarga los videos cuando el carrusel se acerca (no antes: la página carga más rápido).
+    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); pre.disconnect(); } }, { rootMargin: "600px 0px" });
+    pre.observe(el);
+    return () => {
+      io.disconnect(); pre.disconnect();
+      window.removeEventListener("pcar:own", onOwn);
+      window.removeEventListener("pcar:free", onFree);
+    };
   }, []);
 
   // El video del centro suena/reproduce; los demás se pausan y vuelven al inicio.
@@ -106,10 +125,10 @@ export default function PortfolioCarousel({ items }: { items: CardData[] }) {
         if (i !== active) { try { v.currentTime = 0; } catch {} }
       }
       // Precarga el del centro y sus vecinos para que entren sin espera.
-      const near = Math.min(mod(i - active, n), mod(active - i, n)) <= 1;
-      if (near && v.preload !== "auto") v.preload = "auto";
+      const close = Math.min(mod(i - active, n), mod(active - i, n)) <= 1;
+      if (nearView && close && v.preload !== "auto") v.preload = "auto";
     });
-  }, [active, inView, sound, n]);
+  }, [active, inView, sound, n, nearView]);
 
   // Avance automático: al terminar el video (o cada AUTO_MS si no tiene video).
   // Si la persona está encima (o hay un solo trabajo), el video vuelve a empezar en vez de pasar.
@@ -235,7 +254,7 @@ export default function PortfolioCarousel({ items }: { items: CardData[] }) {
                   <div className="noimg">{project.title.charAt(0)}</div>
                 )}
                 {videoUrl && (
-                  <video ref={(r) => { vids.current[i] = r; }} src={videoUrl} muted playsInline preload={i === 0 ? "auto" : "metadata"}
+                  <video ref={(r) => { vids.current[i] = r; }} src={videoUrl} muted playsInline preload="metadata"
                     poster={thumbUrl ?? undefined} aria-hidden="true"
                     onPlaying={(e) => e.currentTarget.classList.add("live")}
                     onPause={(e) => { if (e.currentTarget.currentTime === 0) e.currentTarget.classList.remove("live"); }}

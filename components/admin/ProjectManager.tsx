@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { Fragment, useEffect, useMemo, useState, useTransition } from "react";
+import { CAROUSEL_SIZE } from "@/lib/content";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES, CATEGORY_KEYS, type Category, type Project } from "@/lib/content";
 import { externalThumb, embedUrl } from "@/lib/video";
@@ -46,7 +47,7 @@ export default function ProjectManager({ rows }: { rows: Row[] }) {
   return (
     <>
       <div className="adm-head">
-        <div><h1>Videos del portafolio</h1><p>Sube tus trabajos. Se ven con vista previa en el sitio apenas los guardas.</p></div>
+        <div><h1>Videos del portafolio</h1><p>Sube tus trabajos. En la portada se muestran en carruseles de {CAROUSEL_SIZE}: los nuevos van al final y, cuando uno se llena, aparece otro debajo. Usa ↑ ↓ para cambiarlos de carrusel.</p></div>
         <button className="btn btn-p" onClick={() => setEditing("new")}>+ Subir video</button>
       </div>
       {err && <div className="alert err">{err}</div>}
@@ -56,8 +57,20 @@ export default function ProjectManager({ rows }: { rows: Row[] }) {
             {order.map((id, i) => {
               const p = byId.get(id);
               if (!p) return null;
+              // En el sitio, los publicados se reparten en carruseles de CAROUSEL_SIZE (los ocultos no cuentan).
+              const k = order.slice(0, i).filter((x) => byId.get(x)?.published).length;
+              const head = p.published && k % CAROUSEL_SIZE === 0;
+              const pubTotal = order.filter((x) => byId.get(x)?.published).length;
+              const g = Math.floor(k / CAROUSEL_SIZE);
               return (
-                <div className="item" key={id} style={{ opacity: pending ? 0.75 : 1 }}>
+                <Fragment key={id}>
+                {head && (
+                  <div className="adm-group">
+                    <b>Carrusel {g + 1}</b>
+                    <span>{g === 0 ? "Portada · " : ""}videos {k + 1}–{Math.min(pubTotal, k + CAROUSEL_SIZE)} de {pubTotal}</span>
+                  </div>
+                )}
+                <div className="item" style={{ opacity: pending ? 0.75 : 1 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <div className="th">{p.thumbSrc ? <img src={p.thumbSrc} alt="" loading="lazy" /> : p.title.charAt(0)}</div>
                   <div className="meta">
@@ -79,6 +92,7 @@ export default function ProjectManager({ rows }: { rows: Row[] }) {
                     <button className="ibtn danger" title="Eliminar" onClick={() => { setConfirmDel(id); setTimeout(() => setConfirmDel((c) => (c === id ? null : c)), 3500); }}>🗑</button>
                   )}
                 </div>
+                </Fragment>
               );
             })}
           </div>

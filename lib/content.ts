@@ -138,3 +138,6 @@ export type Message = {
 
 export const PROJECT_COLUMNS =
   "id,slug,title,category,description,client,year,video_path,video_url,thumb_path,aspect,featured,published,sort_order,created_at";
+
+/** Videos por carrusel en la portada: del 1 al 5 en el primero, del 6 al 10 en el segundo, etc. */
+export const CAROUSEL_SIZE = 5;

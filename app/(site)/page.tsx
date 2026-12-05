@@ -11,6 +11,7 @@ import AboutVideo from "@/components/site/AboutVideo";
 import { getProjects, getSite, getTestimonials } from "@/lib/data";
 import { mediaUrl } from "@/lib/supabase/config";
 import { toCard } from "@/lib/cards";
+import { CAROUSEL_SIZE } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -54,7 +55,9 @@ const MARQUEE = ["Edición de video", "Edición con IA", "Videos inmobiliarios",
 export default async function HomePage() {
   const [site, projects, testimonials] = await Promise.all([getSite(), getProjects(), getTestimonials()]);
   const featured = projects.find((p) => p.featured) ?? projects[0] ?? null;
-  const latest = projects.slice(0, 10).map(toCard);
+  // Carruseles de 5 en 5 hacia abajo: solo existen los grupos que tienen videos.
+  const cards = projects.map(toCard);
+  const groups = Array.from({ length: Math.ceil(cards.length / CAROUSEL_SIZE) }, (_, g) => cards.slice(g * CAROUSEL_SIZE, (g + 1) * CAROUSEL_SIZE));
   const aboutImg = mediaUrl(site.aboutImagePath);
   const aboutIsVideo = site.aboutMediaType === "video";
   const cvFile = mediaUrl(site.cvPath);
@@ -199,7 +202,16 @@ export default async function HomePage() {
             </div>
             <Link href="/portafolio" className="btn btn-o" style={{ marginBottom: 40 }} data-magnetic data-reveal>Ver todo <Icon name="arrow" className="arr" /></Link>
           </div>
-          <PortfolioCarousel items={latest} />
+          {groups.length ? (
+            groups.map((g, i) => (
+              <div className="pcar-group" key={i}>
+                {i > 0 && <div className="pcar-label" data-reveal><span>{String(i + 1).padStart(2, "0")}</span>Más trabajos</div>}
+                <PortfolioCarousel items={g} />
+              </div>
+            ))
+          ) : (
+            <PortfolioCarousel items={[]} />
+          )}
         </div>
       </section>
 
