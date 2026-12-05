@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Loader from "@/components/site/Loader";
 import Hero from "@/components/site/Hero";
-import PortfolioGrid from "@/components/site/PortfolioGrid";
+import PortfolioCarousel from "@/components/site/PortfolioCarousel";
 import ContactForm from "@/components/site/ContactForm";
 import Socials from "@/components/site/Socials";
 import Icon from "@/components/site/Icon";
@@ -54,7 +54,7 @@ const MARQUEE = ["Edición de video", "Edición con IA", "Videos inmobiliarios",
 export default async function HomePage() {
   const [site, projects, testimonials] = await Promise.all([getSite(), getProjects(), getTestimonials()]);
   const featured = projects.find((p) => p.featured) ?? projects[0] ?? null;
-  const latest = projects.slice(0, 6).map(toCard);
+  const latest = projects.slice(0, 10).map(toCard);
   const aboutImg = mediaUrl(site.aboutImagePath);
   const aboutIsVideo = site.aboutMediaType === "video";
   const cvFile = mediaUrl(site.cvPath);
@@ -199,7 +199,7 @@ export default async function HomePage() {
             </div>
             <Link href="/portafolio" className="btn btn-o" style={{ marginBottom: 40 }} data-magnetic data-reveal>Ver todo <Icon name="arrow" className="arr" /></Link>
           </div>
-          <PortfolioGrid items={latest} showFilters={false} />
+          <PortfolioCarousel items={latest} />
         </div>
       </section>
 
