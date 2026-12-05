@@ -859,7 +859,11 @@ textarea.fi { resize: vertical; min-height: 130px; }
 .about-frame.is-video { aspect-ratio: 9 / 16; border-radius: 24px; }
 .about-frame.is-video::after { background: linear-gradient(to top, rgba(255, 106, 19, 0.12), transparent 35%); }
 .about-video, .about-video video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.about-video video { object-fit: cover; }
+.about-video video { object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
+.about-video.ready video { opacity: 1; }
+/* Mientras carga: brillo suave en vez de un cuadro negro. */
+.about-video:not(.ready) { background: linear-gradient(110deg, var(--bg3) 30%, rgba(255, 255, 255, 0.06) 50%, var(--bg3) 70%) 0 0 / 250% 100%; animation: about-load 1.4s linear infinite; }
+@keyframes about-load { to { background-position: -150% 0; } }
 .about-sound { position: absolute; z-index: 3; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; cursor: pointer; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background 0.3s, color 0.3s, transform 0.3s; }
 .about-sound:hover { background: #fff; color: #0a0503; transform: scale(1.06); }
 .about-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -418,9 +418,11 @@ export class Crew {
     const B = () => this.box(el);
     const dx = from === "left" ? -150 : 150;
     const gx = () => (from === "left" ? 34 : B().w - 34);
+    // Con video adentro no se atenúa: el video se ve completo desde que entra.
+    const hasVideo = !!el.querySelector("video");
     const tl = this.tl(vars);
     tl.fromTo(c, { x: () => this.cx(B().x + gx() + dx - 40), y: () => B().y + 120, scale: 1 }, { x: () => this.cx(B().x + gx() + dx), y: () => B().y + 26 + 70, duration: 0.22 })
-      .fromTo(el, { x: dx, y: 70, rotate: from === "left" ? -3 : 3, opacity: 0.25 }, { opacity: 0.6, duration: 0.1 }, "<0.12")
+      .fromTo(el, { x: dx, y: 70, rotate: from === "left" ? -3 : 3, opacity: hasVideo ? 1 : 0.25 }, { opacity: hasVideo ? 1 : 0.6, duration: 0.1 }, "<0.12")
       .to(c, { scale: 0.86, duration: 0.06 })
       .to(el, { x: 0, y: 0, rotate: 0, opacity: 1, duration: 0.6, ease: "power2.out" })
       .to(c, { x: () => this.cx(B().x + gx()), y: () => B().y + 26, duration: 0.6, ease: "power2.out" }, "<")

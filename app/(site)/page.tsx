@@ -107,7 +107,6 @@ export default async function HomePage() {
                 <div className="about-ph"><Icon name="user" size={40} stroke={1.2} /></div>
               )}
             </div>
-            <div className="about-tag"><span className="ic"><Icon name="video" /></span><div><b>Edición premium</b>Entrega en 24–72 h</div></div>
           </div>
           <div>
             <SectionTitle main="Sobre mí" script="mi historia" />
